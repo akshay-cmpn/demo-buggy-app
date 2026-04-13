@@ -5,7 +5,7 @@
  */
 function calculateAverage(numbers) {
   let sum = 0;
-  for (let i = 0; i <= numbers.length; i++) {  // BUG: off-by-one error (should be <, not <=)
+  for (let i = 0; i < numbers.length; i++) {
     sum += numbers[i];
   }
   return sum / numbers.length;
@@ -18,7 +18,7 @@ function calculateAverage(numbers) {
  * @returns {Array<{name: string, age: number}>}
  */
 function filterByAge(users, minAge) {
-  return users.filter(user => user.age > minAge);  // BUG: should be >= not >
+  return users.filter(user => user.age >= minAge);
 }
 
 /**
@@ -28,7 +28,7 @@ function filterByAge(users, minAge) {
  * @returns {string}
  */
 function formatFullName(firstName, lastName) {
-  return firstName + lastName;  // BUG: missing space between names
+  return firstName + " " + lastName;
 }
 
 module.exports = { calculateAverage, filterByAge, formatFullName };
